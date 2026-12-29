@@ -1,0 +1,79 @@
+name: "EU AI Act, AI-BOM & LLM-SDK Security Gate"
+description: "Offline EU AI Act (Art. 5/50/53, Annex III), CycloneDX 1.6 AI-BOM & LLM-SDK security gate. Zero deps, zero egress, SARIF."
+author: "DataDock Labs"
+
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  path:
+    description: "Directory to scan relative to workspace root (or absolute path)."
+    required: false
+    default: "."
+  fail-on:
+    description: "Failure threshold: 'error', 'warning', or 'none'."
+    required: false
+    default: "error"
+  strict:
+    description: "Fail on warnings as well as errors ('true' or 'false')."
+    required: false
+    default: "false"
+  config:
+    description: "Optional path to a .datadock-policy.json configuration file."
+    required: false
+    default: ""
+  disable-rules:
+    description: "Comma-separated list of rule IDs to disable (e.g. 'AIA-007,AIA-011')."
+    required: false
+    default: ""
+  require-model-manifest:
+    description: "Require a model-card.json or ai-system.yaml manifest when LLM SDKs are detected ('true' or 'false')."
+    required: false
+    default: "false"
+  allow-models:
+    description: "Comma-separated list of model IDs exempted from unpinned alias warnings."
+    required: false
+    default: ""
+  aibom-file:
+    description: "Optional output path for CycloneDX 1.6 AI-BOM JSON artifact (e.g. 'aibom.cdx.json')."
+    required: false
+    default: ""
+  sarif-file:
+    description: "Optional output path for SARIF 2.1.0 report (e.g. 'results.sarif')."
+    required: false
+    default: ""
+  csv-file:
+    description: "Optional output path for RFC 4180 CSV findings report."
+    required: false
+    default: ""
+  json-file:
+    description: "Optional output path for deterministic SHA-256 JSON report envelope."
+    required: false
+    default: ""
+  write-summary:
+    description: "Write a Markdown summary table and SHA-256 digest to GITHUB_STEP_SUMMARY ('true' or 'false')."
+    required: false
+    default: "true"
+
+outputs:
+  status:
+    description: "Gate result status: 'pass' or 'fail'."
+  errors:
+    description: "Total count of error-level findings."
+  warnings:
+    description: "Total count of warning-level findings."
+  total:
+    description: "Total count of findings across all severities."
+  models-detected:
+    description: "Total count of unique AI models catalogued in the AI-BOM."
+  risk-tier:
+    description: "Computed EU AI Act risk classification: 'prohibited', 'high-risk', 'limited-risk', or 'minimal-risk'."
+  aibom-file:
+    description: "Path to the generated CycloneDX 1.6 AI-BOM JSON file, if written."
+  sarif-file:
+    description: "Path to the generated SARIF 2.1.0 report file, if written."
+
+runs:
+  using: "node24"
+  main: "bin/action-entry.mjs"
